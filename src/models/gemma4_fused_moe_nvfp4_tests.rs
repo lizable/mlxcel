@@ -25,8 +25,9 @@ use super::{FUSED_MOE_ACTIVATION_GEGLU_TANH, fused_activation_scales};
 
 #[test]
 fn activation_scales_take_the_larger_of_gate_and_up() {
-    assert_eq!(fused_activation_scales(2.0, 3.0, 5.0), Some((3.0, 5.0)));
-    assert_eq!(fused_activation_scales(4.0, 1.0, 0.5), Some((4.0, 0.5)));
+    let h = mlxcel_core::FUSED_MOE_NVFP4_DOWN_SCALE_HEADROOM;
+    assert_eq!(fused_activation_scales(2.0, 3.0, 5.0), Some((3.0, 5.0 * h)));
+    assert_eq!(fused_activation_scales(4.0, 1.0, 0.5), Some((4.0, 0.5 * h)));
 }
 
 /// A checkpoint can carry 0 (an expert calibration never routed to, when it
